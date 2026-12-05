@@ -59,6 +59,9 @@ class DspAdsController extends GetxController {
   /// Recomputes `isHideAd` from the force-hide flag and the latest consent
   /// state — call after the user changes their privacy choice.
   void refreshHidden() {
-    DspAdsConfig.isHideAd = _forceHide || !consent.state.value.canRequestAds;
+    DspAdsConfig.isHideAd =
+        _forceHide ||
+        !consent.state.value.canRequestAds ||
+        (DspAdsConfig.extraHideCondition?.call() ?? false);
   }
 }

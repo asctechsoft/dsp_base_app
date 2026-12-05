@@ -15,6 +15,10 @@ class DspAdsConfig {
   DspAdsConfig._();
 
   static final RxBool isHideAdRx = false.obs;
+
+  /// Điều kiện ẩn ads riêng của từng app (vd. đã mua Pro, Remote Config tắt ads). Được tính lại
+  /// mỗi lần `DspAdsController.refreshHidden` chạy; trả về true => ẩn toàn bộ ads.
+  static bool Function()? extraHideCondition;
   static final RxBool isAdTestIdsRx = false.obs;
 
   /// Hides every ad (banner/native/interstitial/rewarded/app open)
