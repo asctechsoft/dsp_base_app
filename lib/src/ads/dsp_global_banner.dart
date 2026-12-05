@@ -85,7 +85,9 @@ class DspGlobalBanner {
   static Future<void> _setupAndRequest() async {
     final ctx = Get.context;
     final width = ctx == null ? 360 : MediaQuery.sizeOf(ctx).width.truncate();
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
+    // Cỡ anchored adaptive chuẩn (như ez_ai): banner "large" cao hơn và để lại khoảng trống trên/dưới.
+    // ignore: deprecated_member_use
+    final size = await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
       width,
     );
     if (size != null) _size = size;
